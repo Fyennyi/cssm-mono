@@ -52,6 +52,18 @@ Output: `dist/CSSMMono-Regular.ttf` and `dist/CSSMMono-Bold.ttf`.
 - **Bold:** Noto Mono has no bold weight, so Bold is synthetic, with every contour expanded by 24 units.
 - **Hinting** is removed.
 
+## Contributing
+
+Contributions are welcome and appreciated! Here's how you can contribute:
+
+1. Fork the project
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+Please make sure to update tests as appropriate and adhere to the existing coding style.
+
 ## License
 
 The font and the build code are distributed under the [SIL Open Font License 1.1](OFL.txt).
