@@ -15,7 +15,7 @@ CACHE = ROOT / "build"
 DIST = ROOT / "dist"
 
 FAMILY = "CSSM Mono"
-VERSION = "1.00"
+VERSION = "1.01"
 COPYRIGHT = (
     "Copyright 2007 Google Inc. All Rights Reserved. "
     "Copyright 2027 The CSSM Mono Project Authors"
