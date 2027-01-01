@@ -51,6 +51,9 @@ CUTS = {
     "uniE001": (0xE001, (0, -512, 905, 381)),  # second S: bottom terminal
 }
 
+# Outward offset of every contour in the synthetic Bold, in font units
+BOLD_OFFSET = 24
+
 FEATURES = """
 languagesystem DFLT dflt;
 languagesystem latn dflt;
@@ -112,6 +115,29 @@ def add_ligature(font):
     addOpenTypeFeaturesFromString(font, FEATURES)
 
 
+def thicken(path):
+    """Offset a path outwards by BOLD_OFFSET."""
+    stroke = pathops.Path(path)
+    stroke.stroke(
+        2 * BOLD_OFFSET, pathops.LineCap.BUTT_CAP, pathops.LineJoin.MITER_JOIN, 4
+    )
+    stroke.convertConicsToQuads()
+    return pathops.op(path, stroke, pathops.PathOp.UNION, clockwise=True)
+
+
+def embolden(font):
+    """Turn the Regular outlines into a synthetic Bold."""
+    names = font.getGlyphOrder()
+    # Read every outline first, so composites don't pick up thickened parts
+    paths = {name: glyph_path(font, name) for name in names}
+    for name in names:
+        if list(paths[name].segments):
+            set_glyph(font, name, thicken(paths[name]), font["hmtx"][name][0])
+    font["OS/2"].usWeightClass = 700
+    font["OS/2"].fsSelection = (font["OS/2"].fsSelection & ~0x40) | 0x20
+    font["head"].macStyle |= 0x01
+
+
 def remove_hinting(font):
     """Drop hinting, which no longer matches the modified outlines."""
     for tag in ("fpgm", "prep", "cvt "):
@@ -146,6 +172,8 @@ def build(source, style):
     font = TTFont(source, recalcTimestamp=False)
     add_ligature(font)
     remove_hinting(font)
+    if style == "Bold":
+        embolden(font)
     rename(font, style)
     DIST.mkdir(exist_ok=True)
     output = DIST / f"CSSMMono-{style}.ttf"
@@ -154,7 +182,9 @@ def build(source, style):
 
 
 def main():
-    build(fetch_source(), "Regular")
+    source = fetch_source()
+    for style in ("Regular", "Bold"):
+        build(source, style)
 
 
 if __name__ == "__main__":
