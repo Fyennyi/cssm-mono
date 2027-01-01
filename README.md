@@ -29,11 +29,11 @@ Output: `dist/CSSMMono-Regular.ttf` and `dist/CSSMMono-Bold.ttf`.
 
 | OpenType feature | Effect |
 |---|---|
-| `calt` (usually on by default) | replaces an `SS` pair with the two cut "S" glyphs |
+| `calt` (usually on by default) | replaces the `SS` in `CSSM` with the two cut "S" glyphs |
 | `ss01` | cuts the top of every `S` |
 | `ss02` | cuts the bottom of every `S` |
 
-`calt` applies to any pair of capital `SS`, not only inside `CSSM`. The cut glyphs are also available at `U+E000` and `U+E001`.
+`calt` applies only to an `SS` pair between `C` and `M`. The cut glyphs are also available at `U+E000` and `U+E001`.
 
 ```css
 @font-face {
