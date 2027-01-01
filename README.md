@@ -2,17 +2,17 @@
 
 ![CSSM](docs/logo.svg)
 
-Моноширинний лого-шрифт із лігатурою **CSSM**: у першої «S» зрізано верхній термінал, у другої — нижній.
+A monospaced logo font with a **CSSM** ligature: the top terminal of the first "S" is cut off, and the bottom terminal of the second.
 
-Заснований на **Noto Mono 1.00**. У репозиторії немає бінарних шрифтів: `build.py` завантажує оригінал, перевіряє його контрольну суму та генерує Regular і Bold.
+Based on **Noto Mono 1.00**. The repository holds no font binaries: `build.py` downloads the original, verifies its checksum and generates Regular and Bold.
 
-## Завантаження
+## Download
 
-Готові TTF з’являються на вкладці **Releases**.
+Prebuilt TTF files are published on the **Releases** page.
 
-## Збірка
+## Build
 
-Потрібні Python 3.10+ та інтернет для першого запуску.
+Requires Python 3.10+ and an internet connection on the first run.
 
 ```sh
 python3 -m venv .venv
@@ -21,17 +21,17 @@ pip install -r requirements.txt
 python build.py
 ```
 
-Результат: `dist/CSSMMono-Regular.ttf` і `dist/CSSMMono-Bold.ttf`.
+Output: `dist/CSSMMono-Regular.ttf` and `dist/CSSMMono-Bold.ttf`.
 
-## Лігатура
+## Ligature
 
-| OpenType-фіча | Дія |
+| OpenType feature | Effect |
 |---|---|
-| `calt` (зазвичай увімкнена) | пара `SS` замінюється на дві зрізані «S» |
-| `ss01` | кожна `S` зі зрізаним верхом |
-| `ss02` | кожна `S` зі зрізаним низом |
+| `calt` (usually on by default) | replaces an `SS` pair with the two cut "S" glyphs |
+| `ss01` | cuts the top of every `S` |
+| `ss02` | cuts the bottom of every `S` |
 
-`calt` спрацьовує на будь-яку пару великих `SS`, не лише всередині `CSSM`. Зрізані гліфи також доступні за кодами `U+E000` та `U+E001`.
+`calt` applies to any pair of capital `SS`, not only inside `CSSM`. The cut glyphs are also available at `U+E000` and `U+E001`.
 
 ```css
 @font-face {
@@ -45,15 +45,15 @@ python build.py
 }
 ```
 
-## Як це зроблено
+## How it works
 
-- **Джерело:** [`NotoMono-Regular.ttf`](https://github.com/notofonts/noto-fonts/blob/8ef14e6c606a7a0ef3943b9ca01fd49445620d79/hinted/NotoMono-Regular.ttf) з репозиторію `notofonts/noto-fonts`, зафіксований за комітом і SHA-256.
-- **Зрізи:** з контуру «S» віднімаються прямокутники (`CUTS` у `build.py`).
-- **Bold:** Noto Mono не має жирного накреслення, тому Bold синтетичний — кожен контур розширено на 24 одиниці.
-- **Хінтинг** видалено.
+- **Source:** [`NotoMono-Regular.ttf`](https://github.com/notofonts/noto-fonts/blob/8ef14e6c606a7a0ef3943b9ca01fd49445620d79/hinted/NotoMono-Regular.ttf) from `notofonts/noto-fonts`, pinned by commit and SHA-256.
+- **Cuts:** rectangles are subtracted from the "S" outline (`CUTS` in `build.py`).
+- **Bold:** Noto Mono has no bold weight, so Bold is synthetic, with every contour expanded by 24 units.
+- **Hinting** is removed.
 
-## Ліцензія
+## License
 
-Шрифт і код збірки поширюються за [SIL Open Font License 1.1](OFL.txt).
+The font and the build code are distributed under the [SIL Open Font License 1.1](OFL.txt).
 
-Noto is a trademark of Google Inc. Проєкт не пов’язаний із Google чи Monotype і не схвалений ними.
+Noto is a trademark of Google Inc. This project is not affiliated with or endorsed by Google or Monotype.
