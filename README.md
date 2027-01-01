@@ -1,5 +1,7 @@
 # CSSM Mono
 
+[![Release](https://github.com/Fyennyi/cssm-mono/actions/workflows/release.yml/badge.svg)](https://github.com/Fyennyi/cssm-mono/actions/workflows/release.yml)
+
 ![CSSM](docs/logo.svg)
 
 A monospaced logo font with a **CSSM** ligature: the top terminal of the first "S" is cut off, and the bottom terminal of the second.
