@@ -10,7 +10,7 @@ Based on **Noto Mono 1.00**. The repository holds no font binaries: `build.py` d
 
 ## Download
 
-Prebuilt TTF files are published on the **Releases** page.
+Get [Regular](https://github.com/Fyennyi/cssm-mono/releases/latest/download/CSSMMono-Regular.ttf) or [Bold](https://github.com/Fyennyi/cssm-mono/releases/latest/download/CSSMMono-Bold.ttf) from the latest release. Older versions are on the [Releases](https://github.com/Fyennyi/cssm-mono/releases) page.
 
 ## Build
 
