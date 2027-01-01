@@ -49,10 +49,10 @@ Output: `dist/CSSMMono-Regular.ttf` and `dist/CSSMMono-Bold.ttf`.
 
 ## How it works
 
-- **Source:** [`NotoMono-Regular.ttf`](https://github.com/notofonts/noto-fonts/blob/8ef14e6c606a7a0ef3943b9ca01fd49445620d79/hinted/NotoMono-Regular.ttf) from `notofonts/noto-fonts`, pinned by commit and SHA-256.
-- **Cuts:** rectangles are subtracted from the "S" outline (`CUTS` in `build.py`).
-- **Bold:** Noto Mono has no bold weight, so Bold is synthetic, with every contour expanded by 24 units.
-- **Hinting** is removed.
+- The source is [`NotoMono-Regular.ttf`](https://github.com/notofonts/noto-fonts/blob/8ef14e6c606a7a0ef3943b9ca01fd49445620d79/hinted/NotoMono-Regular.ttf) from `notofonts/noto-fonts`, pinned by commit and SHA-256.
+- The cuts are made by subtracting rectangles from the "S" outline, as defined by `CUTS` in `build.py`.
+- Noto Mono has no bold weight, so Bold is synthesized by expanding every contour by 24 units.
+- Hinting is removed from the generated fonts.
 
 ## Contributing
 
