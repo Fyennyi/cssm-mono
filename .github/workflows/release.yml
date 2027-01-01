@@ -1,0 +1,22 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - run: python build.py
+      - run: gh release create "$GITHUB_REF_NAME" dist/*.ttf OFL.txt --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
