@@ -62,8 +62,7 @@ lookup FIRST_S { sub S by uniE000; } FIRST_S;
 lookup SECOND_S { sub S by uniE001; } SECOND_S;
 
 feature calt {
-    sub S' lookup FIRST_S S;
-    sub uniE000 S' lookup SECOND_S;
+    sub C S' lookup FIRST_S S' lookup SECOND_S M;
 } calt;
 
 feature ss01 { lookup FIRST_S; } ss01;
